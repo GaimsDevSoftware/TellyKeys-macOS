@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TellyKeys — TV-fjernkontroll i menylinjen på Mac</title>
-<meta name="description" content="Styr Android TV og Google TV fra Mac-en. Skriv med ekte tastatur, søk, start apper — rett fra menylinjen.">
+<title>TellyKeys. A TV remote in your Mac menu bar</title>
+<meta name="description" content="Control Android TV and Google TV from your Mac. Type with a real keyboard, search, launch apps, straight from the menu bar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
     overflow-x: hidden;
   }
 
-  /* ── Atmosfære: kornstøy + svak signal-glød ───────────────── */
+  /* Atmosphere: grain + soft signal glow */
   body::before {
     content: "";
     position: fixed;
@@ -60,7 +60,7 @@
 
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
 
-  /* ── Mono-etiketter (som i appen) ─────────────────────────── */
+  /* Mono labels, same style as the app */
   .tag {
     font-family: var(--mono);
     font-size: 11px;
@@ -71,7 +71,6 @@
   }
   .tag--signal { color: var(--signal); }
 
-  /* ── Nav ──────────────────────────────────────────────────── */
   nav {
     display: flex;
     align-items: center;
@@ -97,7 +96,6 @@
   }
   .nav-links a:hover { color: var(--lumen); }
 
-  /* ── Hero ─────────────────────────────────────────────────── */
   .hero {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
@@ -157,7 +155,7 @@
     margin-top: 4px;
   }
 
-  /* ── Remote-mockup (ren CSS-kopi av quick remote) ─────────── */
+  /* Remote mockup, pure CSS copy of the quick remote */
   .remote {
     background: var(--panel);
     border: 1px solid var(--hairline);
@@ -170,7 +168,7 @@
     animation: float-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.25s;
   }
   .remote::before {
-    /* pil opp mot menylinje-ikonet */
+    /* arrow pointing up to the menu bar icon */
     content: "";
     position: absolute;
     top: -7px; right: 44px;
@@ -270,7 +268,6 @@
   .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.14s; }
   .d3 { animation-delay: 0.23s; } .d4 { animation-delay: 0.32s; }
 
-  /* ── Seksjoner ───────────────────────────────────────────── */
   section { padding: 88px 0; border-top: 1px solid var(--hairline); position: relative; }
   .sec-head { margin-bottom: 52px; }
   .sec-head h2 {
@@ -282,7 +279,6 @@
   }
   .sec-head h2 em { font-style: italic; color: var(--signal); }
 
-  /* Steg */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .step {
     background: var(--panel);
@@ -301,7 +297,6 @@
   .step h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
   .step p { color: var(--graphite); font-size: 15.5px; }
 
-  /* Funksjoner */
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .feature {
     background: var(--panel);
@@ -326,7 +321,6 @@
   .feature h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
   .feature p { color: var(--graphite); font-size: 15px; }
 
-  /* Enheter */
   .devices-band {
     display: flex;
     flex-wrap: wrap;
@@ -349,7 +343,6 @@
   .devices-note { color: var(--graphite); font-size: 15.5px; max-width: 62ch; }
   .devices-note strong { color: var(--lumen); font-weight: 600; }
 
-  /* Beta */
   .beta-box {
     background: linear-gradient(180deg, var(--panel), var(--void));
     border: 1px solid rgba(77,124,255,0.25);
@@ -382,7 +375,6 @@
   .beta-cta .btn { margin-bottom: 12px; }
   .beta-cta .cta-note { text-align: right; }
 
-  /* Nedlasting */
   .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
   .dl-specs { list-style: none; }
   .dl-specs li {
@@ -433,37 +425,37 @@
   <nav>
     <a class="logo" href="#">TELLY<span class="dot">·</span>KEYS</a>
     <div class="nav-links">
-      <a href="#funksjoner">Funksjoner</a>
-      <a href="#enheter">Enheter</a>
+      <a href="#features">Features</a>
+      <a href="#devices">Devices</a>
       <a href="#beta">Beta</a>
-      <a class="btn btn--ghost" style="padding: 10px 18px; font-size: 14px;" href="#last-ned">Last ned</a>
+      <a class="btn btn--ghost" style="padding: 10px 18px; font-size: 14px;" href="#download">Download</a>
     </div>
   </nav>
 
   <header class="hero">
     <div>
       <span class="tag tag--signal rise d1">■ For macOS · Android TV &amp; Google TV</span>
-      <h1 class="rise d2">Fjernkontrollen som bor i <em>menylinjen</em></h1>
+      <h1 class="rise d2">The TV remote that lives in your <em>menu bar</em></h1>
       <p class="lead rise d3">
-        Du sitter med hendene på tastaturet likevel. TellyKeys lar deg styre
-        TV-en derfra — naviger med piltastene, skriv søk som vanlig tekst i
-        stedet for å stave med pil-tasting, og start apper med ett klikk.
-        Mobilen kan bli liggende i sofaen.
+        Your hands are on the keyboard anyway. TellyKeys lets you control the TV
+        from there. Navigate with arrow keys, type searches like normal text
+        instead of spelling letter by letter with a d-pad, and launch apps in
+        one click. Your phone can stay in the couch.
       </p>
       <div class="cta-row rise d4">
-        <a class="btn btn--primary" href="#last-ned">Last ned for Mac</a>
-        <a class="btn btn--ghost" href="#beta">Bli betatester</a>
-        <span class="cta-note">macOS 14+ · Apple Silicon · Gratis under beta</span>
+        <a class="btn btn--primary" href="#download">Download for Mac</a>
+        <a class="btn btn--ghost" href="#beta">Join the beta</a>
+        <span class="cta-note">macOS 14+ · Apple Silicon · Free during beta</span>
       </div>
     </div>
 
-    <!-- CSS-mockup av quick remote-popoveren -->
+    <!-- CSS mockup of the quick remote popover -->
     <div class="remote" aria-hidden="true">
       <div class="remote-head">
         <span class="device"><span class="status-dot"></span>Sony BRAVIA 4K</span>
-        <span class="state">PÅ · HDMI 1</span>
+        <span class="state">ON · HDMI 1</span>
       </div>
-      <span class="tag">Navigasjon</span>
+      <span class="tag">Navigation</span>
       <div class="dpad">
         <span class="key key--empty"></span><span class="key">▲</span><span class="key key--empty"></span>
         <span class="key">◀</span><span class="key key--ok">OK</span><span class="key">▶</span>
@@ -473,140 +465,141 @@
       <div class="media-row">
         <span class="key">⏮</span><span class="key">⏯</span><span class="key">⏭</span><span class="key">🔉</span><span class="key">🔊</span>
       </div>
-      <span class="tag">YouTube-søk</span>
-      <div class="search-field">⌕ <span>skriv her, teksten går til TV-en</span><span class="caret"></span></div>
+      <span class="tag">YouTube search</span>
+      <div class="search-field">⌕ <span>type here, the text goes to your TV</span><span class="caret"></span></div>
       <div class="remote-foot">
-        <span>PILTASTER STYRER TV-EN</span>
-        <span>ESC LUKKER</span>
+        <span>ARROW KEYS CONTROL THE TV</span>
+        <span>ESC CLOSES</span>
       </div>
     </div>
   </header>
 
-  <section id="hvordan">
+  <section id="how">
     <div class="sec-head">
-      <span class="tag">Slik funker det</span>
-      <h2>Tre steg, så er du <em>i gang</em></h2>
+      <span class="tag">How it works</span>
+      <h2>Three steps and <em>you're in</em></h2>
     </div>
     <div class="steps">
       <div class="step">
-        <span class="num">01 / FINN</span>
-        <h3>TellyKeys finner TV-en selv</h3>
-        <p>Appen søker opp TV-er på nettverket ditt automatisk. Ingen IP-adresser å slå opp, ingen oppsett å fikle med.</p>
+        <span class="num">01 / FIND</span>
+        <h3>TellyKeys finds your TV on its own</h3>
+        <p>The app scans your network and lists every TV it finds. No IP addresses to look up, nothing to configure.</p>
       </div>
       <div class="step">
-        <span class="num">02 / PAR</span>
-        <h3>Tast inn koden fra TV-skjermen</h3>
-        <p>TV-en viser en engangskode ved første tilkobling. Etter det kobler TellyKeys til av seg selv — kryptert, samme metode som Googles egen fjernkontroll-app.</p>
+        <span class="num">02 / PAIR</span>
+        <h3>Type the code from your TV screen</h3>
+        <p>Your TV shows a one-time code the first time you connect. After that, TellyKeys reconnects by itself. Encrypted, using the same method as Google's own remote app.</p>
       </div>
       <div class="step">
-        <span class="num">03 / STYR</span>
-        <h3>Klikk ikonet — eller trykk hurtigtasten</h3>
-        <p>Venstreklikk i menylinjen åpner fjernkontrollen. Vil du slippe musa helt, setter du en global hurtigtast i innstillingene.</p>
+        <span class="num">03 / CONTROL</span>
+        <h3>Click the icon, or press your hotkey</h3>
+        <p>Left-click the menu bar icon to open the remote. If you'd rather skip the mouse entirely, set a global hotkey in the settings.</p>
       </div>
     </div>
   </section>
 
-  <section id="funksjoner">
+  <section id="features">
     <div class="sec-head">
-      <span class="tag">Funksjoner</span>
-      <h2>Laget for folk som <em>skriver</em> mer enn de peker</h2>
+      <span class="tag">Features</span>
+      <h2>Built for people who <em>type</em> more than they point</h2>
     </div>
     <div class="features">
       <div class="feature">
-        <span class="icon">⌨ TEKST</span>
-        <h3>Skriv med ekte tastatur</h3>
-        <p>Søkefelt på TV-en? Skriv i TellyKeys, så går teksten rett inn. Slutt på å stave «stranger things» med piltaster.</p>
+        <span class="icon">⌨ TEXT</span>
+        <h3>Type on a real keyboard</h3>
+        <p>Search field on the TV? Type in TellyKeys and the text goes straight in. No more spelling "stranger things" with arrow keys.</p>
       </div>
       <div class="feature">
-        <span class="icon">▦ MENYLINJE</span>
-        <h3>Alltid ett klikk unna</h3>
-        <p>Quick remote ligger i menylinjen. Vil du rydde helt, kan appen kjøre uten dock-ikon også.</p>
+        <span class="icon">▦ MENU BAR</span>
+        <h3>Always one click away</h3>
+        <p>The quick remote sits in your menu bar. Want it even tidier? The app can run without a Dock icon at all.</p>
       </div>
       <div class="feature">
-        <span class="icon">⌘ HURTIGTAST</span>
-        <h3>Global hurtigtast</h3>
-        <p>Hent frem fjernkontrollen fra hvilken som helst app. Du velger tastekombinasjonen selv.</p>
+        <span class="icon">⌘ HOTKEY</span>
+        <h3>Global hotkey</h3>
+        <p>Bring up the remote from any app. You pick the key combination yourself.</p>
       </div>
       <div class="feature">
-        <span class="icon">🎙 TALE</span>
-        <h3>Talesøk via Mac-en</h3>
-        <p>Bruk mikrofonen på Mac-en som TV-ens stemmesøk. Praktisk når tittelen er lang eller vanskelig å stave.</p>
+        <span class="icon">🎙 VOICE</span>
+        <h3>Voice search through your Mac</h3>
+        <p>Use your Mac's microphone as the TV's voice search. Handy when the title is long or hard to spell.</p>
       </div>
       <div class="feature">
         <span class="icon">◎ SIRI</span>
-        <h3>Siri og Snarveier</h3>
-        <p>«Hei Siri, pause TV-en.» TellyKeys stiller med handlinger for tastetrykk, tekst, søk og appstart — bygg dine egne snarveier.</p>
+        <h3>Siri and Shortcuts</h3>
+        <p>"Hey Siri, pause the TV." TellyKeys ships with actions for key presses, text, search and app launching. Build your own shortcuts on top.</p>
       </div>
       <div class="feature">
-        <span class="icon">▶ APPER</span>
-        <h3>Snarveier til appene dine</h3>
-        <p>Netflix, YouTube, HBO — legg favorittene som knapper og start dem direkte, uten å bla gjennom TV-menyen.</p>
+        <span class="icon">▶ APPS</span>
+        <h3>Shortcuts to your apps</h3>
+        <p>Netflix, YouTube, HBO. Pin your favorites as buttons and launch them directly, without digging through the TV menu.</p>
       </div>
     </div>
   </section>
 
-  <section id="enheter">
+  <section id="devices">
     <div class="sec-head">
-      <span class="tag">Enhetsstøtte</span>
-      <h2>Har TV-en din <em>Google TV</em> eller Android TV? Da funker det</h2>
+      <span class="tag">Device support</span>
+      <h2>Got <em>Google TV</em> or Android TV? You're covered</h2>
     </div>
     <div class="devices-band">
       <span class="device-chip">Sony Bravia</span>
       <span class="device-chip">Philips</span>
       <span class="device-chip">TCL</span>
       <span class="device-chip">Hisense</span>
-      <span class="device-chip">Chromecast med Google TV</span>
+      <span class="device-chip">Chromecast with Google TV</span>
       <span class="device-chip">Nvidia Shield</span>
       <span class="device-chip">Xiaomi Mi Box</span>
-      <span class="device-chip--soon device-chip">Roku — planlagt</span>
-      <span class="device-chip--soon device-chip">Samsung — planlagt</span>
-      <span class="device-chip--soon device-chip">LG — planlagt</span>
+      <span class="device-chip--soon device-chip">Roku, planned</span>
+      <span class="device-chip--soon device-chip">Samsung, planned</span>
+      <span class="device-chip--soon device-chip">LG, planned</span>
     </div>
     <p class="devices-note">
-      TellyKeys snakker <strong>Android TV Remote-protokollen (v2)</strong> — den samme som
-      Google TV-appen på mobil. Alt med Android TV eller Google TV innabords skal
-      i utgangspunktet virke. Testet grundigst på Sony Bravia så langt, og det er
-      nettopp derfor vi trenger deg med et annet merke.
+      TellyKeys speaks the <strong>Android TV Remote protocol (v2)</strong>, the same one
+      the Google TV app on your phone uses. Anything running Android TV or Google TV
+      should just work. So far it's been tested most on Sony Bravia, and that's
+      exactly why we'd love a tester with a different brand.
     </p>
   </section>
 
   <section id="beta">
     <div class="beta-box">
       <div>
-        <span class="tag tag--signal">Betaprogram</span>
-        <h2>Har du en annen TV enn oss? Perfekt.</h2>
+        <span class="tag tag--signal">Beta program</span>
+        <h2>Got a different TV than us? Perfect.</h2>
         <p>
-          Protokollen er felles, men TV-produsentene tolker den litt hver sin vei.
-          Vi leter etter testere med Philips, TCL, Hisense, Shield — helst noe vi
-          ikke har sett før. Du får appen gratis, vi får feilrapportene. Rimelig bytte.
+          The protocol is shared, but TV makers each interpret it a little differently.
+          We're looking for testers with Philips, TCL, Hisense, Shield, ideally
+          something we haven't seen yet. You get the app for free, we get the bug
+          reports. Fair trade.
         </p>
       </div>
       <div class="beta-cta">
-        <a class="btn btn--primary" href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/issues/new?title=Betatester&body=TV-modell:%0AmacOS-versjon:%0A" target="_blank" rel="noopener">Meld deg som betatester</a>
-        <span class="cta-note">Åpner et GitHub-skjema · si hvilken TV du har</span>
+        <a class="btn btn--primary" href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/issues/new?title=Beta+tester&body=TV+model:%0AmacOS+version:%0A" target="_blank" rel="noopener">Sign up as a beta tester</a>
+        <span class="cta-note">Opens a GitHub form · tell us which TV you have</span>
       </div>
     </div>
   </section>
 
-  <section id="last-ned">
+  <section id="download">
     <div class="dl-grid">
       <div>
-        <span class="tag">Nedlasting</span>
+        <span class="tag">Download</span>
         <h2 style="font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 42px); margin: 14px 0 18px; line-height: 1.15;">
-          Klar til å parkere <em style="color: var(--signal);">mobilen</em>?
+          Ready to park <em style="color: var(--signal);">the phone</em>?
         </h2>
         <p style="color: var(--graphite); margin-bottom: 28px; max-width: 44ch;">
-          Lastes ned som DMG rett fra GitHub. Dra til Programmer-mappen,
-          åpne, følg paringen. Ferdig.
+          Ships as a DMG straight from GitHub. Drag it to Applications,
+          open it, follow the pairing. Done.
         </p>
-        <a class="btn btn--primary" href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/releases/latest" target="_blank" rel="noopener">Last ned siste versjon</a>
+        <a class="btn btn--primary" href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/releases/latest" target="_blank" rel="noopener">Download the latest version</a>
       </div>
       <ul class="dl-specs">
-        <li><span class="k">Krav</span><span class="v">macOS 14 Sonoma eller nyere</span></li>
-        <li><span class="k">Maskin</span><span class="v">Apple Silicon (M1 og nyere)</span></li>
-        <li><span class="k">Format</span><span class="v">DMG · utenfor App Store</span></li>
-        <li><span class="k">Pris</span><span class="v">Gratis i betaperioden</span></li>
-        <li><span class="k">Nettverk</span><span class="v">Mac og TV på samme nettverk</span></li>
+        <li><span class="k">Requires</span><span class="v">macOS 14 Sonoma or later</span></li>
+        <li><span class="k">Hardware</span><span class="v">Apple Silicon (M1 and later)</span></li>
+        <li><span class="k">Format</span><span class="v">DMG · outside the App Store</span></li>
+        <li><span class="k">Price</span><span class="v">Free during the beta</span></li>
+        <li><span class="k">Network</span><span class="v">Mac and TV on the same network</span></li>
       </ul>
     </div>
   </section>
@@ -614,9 +607,9 @@
   <footer>
     <span>© 2026 GaimsDev Software · TellyKeys</span>
     <span>
-      <a href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/issues" target="_blank" rel="noopener">Feilrapporter</a>
+      <a href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/issues" target="_blank" rel="noopener">Bug reports</a>
       &nbsp;·&nbsp;
-      <a href="#beta">Betaprogram</a>
+      <a href="#beta">Beta program</a>
     </span>
   </footer>
 
