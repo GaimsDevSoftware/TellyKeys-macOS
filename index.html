@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TellyKeys — TV-fjernkontroll i menylinjen på Mac</title>
+<meta name="description" content="Styr Android TV og Google TV fra Mac-en. Skriv med ekte tastatur, søk, start apper — rett fra menylinjen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0C0F16;
+    --panel: #11151E;
+    --raised: #171C29;
+    --hover: #1E2536;
+    --signal: #4D7CFF;
+    --signal-soft: rgba(77, 124, 255, 0.14);
+    --lumen: #ECF1F8;
+    --graphite: #7B8598;
+    --hairline: rgba(255, 255, 255, 0.08);
+    --hairline-bright: rgba(255, 255, 255, 0.14);
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Instrument Sans", -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--lumen);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── Atmosfære: kornstøy + svak signal-glød ───────────────── */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow {
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(77,124,255,0.10) 0%, transparent 62%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
+
+  /* ── Mono-etiketter (som i appen) ─────────────────────────── */
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  .tag--signal { color: var(--signal); }
+
+  /* ── Nav ──────────────────────────────────────────────────── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 0;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.28em;
+    color: var(--lumen);
+    text-decoration: none;
+  }
+  .logo .dot { color: var(--signal); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--graphite);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lumen); }
+
+  /* ── Hero ─────────────────────────────────────────────────── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+    padding: 72px 0 96px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 68px);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    margin: 20px 0 22px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--signal);
+  }
+  .hero p.lead {
+    color: var(--graphite);
+    font-size: 19px;
+    max-width: 46ch;
+    margin-bottom: 36px;
+  }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15.5px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  }
+  .btn--primary {
+    background: linear-gradient(180deg, #5D89FF, var(--signal));
+    color: #fff;
+    box-shadow: 0 4px 24px rgba(77,124,255,0.35);
+  }
+  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 6px 32px rgba(77,124,255,0.5); }
+  .btn--ghost {
+    background: var(--raised);
+    color: var(--lumen);
+    border: 1px solid var(--hairline);
+  }
+  .btn--ghost:hover { background: var(--hover); border-color: var(--hairline-bright); }
+  .cta-note {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--graphite);
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  /* ── Remote-mockup (ren CSS-kopi av quick remote) ─────────── */
+  .remote {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 22px;
+    width: 320px;
+    justify-self: center;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.4);
+    position: relative;
+    animation: float-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.25s;
+  }
+  .remote::before {
+    /* pil opp mot menylinje-ikonet */
+    content: "";
+    position: absolute;
+    top: -7px; right: 44px;
+    width: 14px; height: 14px;
+    background: var(--panel);
+    border-left: 1px solid var(--hairline);
+    border-top: 1px solid var(--hairline);
+    transform: rotate(45deg);
+  }
+  .remote-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .remote-head .device {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 14px;
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 8px var(--signal);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  .remote-head .state { font-family: var(--mono); font-size: 11px; color: var(--graphite); }
+
+  .remote .tag { font-size: 10px; margin-bottom: 10px; display: block; }
+
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .key {
+    background: var(--raised);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--lumen);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .key:hover { background: var(--hover); border-color: var(--hairline-bright); }
+  .key--ok {
+    background: var(--signal-soft);
+    border-color: rgba(77,124,255,0.55);
+    color: var(--signal);
+    font-weight: 600;
+  }
+  .key--empty { visibility: hidden; }
+
+  .media-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 18px; }
+  .media-row .key { height: 38px; font-size: 12px; }
+
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--hairline);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: rgba(236,241,248,0.5);
+    margin-bottom: 14px;
+  }
+  .search-field .caret {
+    width: 1.5px; height: 15px;
+    background: var(--signal);
+    animation: blink 1.1s step-end infinite;
+  }
+  .remote-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--graphite);
+  }
+
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes float-in {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.14s; }
+  .d3 { animation-delay: 0.23s; } .d4 { animation-delay: 0.32s; }
+
+  /* ── Seksjoner ───────────────────────────────────────────── */
+  section { padding: 88px 0; border-top: 1px solid var(--hairline); position: relative; }
+  .sec-head { margin-bottom: 52px; }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(30px, 4vw, 42px);
+    margin-top: 14px;
+    line-height: 1.15;
+  }
+  .sec-head h2 em { font-style: italic; color: var(--signal); }
+
+  /* Steg */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 28px 26px;
+  }
+  .step .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--signal);
+    letter-spacing: 0.2em;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .step h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+  .step p { color: var(--graphite); font-size: 15.5px; }
+
+  /* Funksjoner */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature {
+    background: var(--panel);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 26px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feature:hover { border-color: rgba(77,124,255,0.4); transform: translateY(-2px); }
+  .feature .icon {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--signal);
+    background: var(--signal-soft);
+    border: 1px solid rgba(77,124,255,0.3);
+    border-radius: 8px;
+    display: inline-flex;
+    padding: 6px 10px;
+    margin-bottom: 16px;
+  }
+  .feature h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .feature p { color: var(--graphite); font-size: 15px; }
+
+  /* Enheter */
+  .devices-band {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .device-chip {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--lumen);
+    background: var(--raised);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    padding: 9px 18px;
+  }
+  .device-chip--soon {
+    color: var(--graphite);
+    border-style: dashed;
+  }
+  .devices-note { color: var(--graphite); font-size: 15.5px; max-width: 62ch; }
+  .devices-note strong { color: var(--lumen); font-weight: 600; }
+
+  /* Beta */
+  .beta-box {
+    background: linear-gradient(180deg, var(--panel), var(--void));
+    border: 1px solid rgba(77,124,255,0.25);
+    border-radius: 20px;
+    padding: 48px 44px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .beta-box::after {
+    content: "";
+    position: absolute;
+    top: -120px; right: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(77,124,255,0.16), transparent 65%);
+    pointer-events: none;
+  }
+  .beta-box h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3.4vw, 36px);
+    margin: 12px 0 14px;
+  }
+  .beta-box p { color: var(--graphite); font-size: 16px; max-width: 50ch; }
+  .beta-cta { justify-self: end; text-align: right; position: relative; z-index: 1; }
+  .beta-cta .btn { margin-bottom: 12px; }
+  .beta-cta .cta-note { text-align: right; }
+
+  /* Nedlasting */
+  .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+  .dl-specs { list-style: none; }
+  .dl-specs li {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 15px;
+  }
+  .dl-specs .k { font-family: var(--mono); font-size: 12.5px; color: var(--graphite); letter-spacing: 0.08em; text-transform: uppercase; }
+  .dl-specs .v { color: var(--lumen); text-align: right; }
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding: 36px 0 48px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--graphite);
+    font-size: 14px;
+  }
+  footer a { color: var(--graphite); }
+  footer a:hover { color: var(--lumen); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 40px 0 64px; }
+    .remote { justify-self: start; }
+    .steps, .features { grid-template-columns: 1fr; }
+    .beta-box { grid-template-columns: 1fr; padding: 36px 28px; }
+    .beta-cta { justify-self: start; text-align: left; }
+    .beta-cta .cta-note { text-align: left; }
+    .dl-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow" style="top: -300px; left: 50%; transform: translateX(-30%);"></div>
+
+<div class="wrap">
+
+  <nav>
+    <a class="logo" href="#">TELLY<span class="dot">·</span>KEYS</a>
+    <div class="nav-links">
+      <a href="#funksjoner">Funksjoner</a>
+      <a href="#enheter">Enheter</a>
+      <a href="#beta">Beta</a>
+      <a class="btn btn--ghost" style="padding: 10px 18px; font-size: 14px;" href="#last-ned">Last ned</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="tag tag--signal rise d1">■ For macOS · Android TV &amp; Google TV</span>
+      <h1 class="rise d2">Fjernkontrollen som bor i <em>menylinjen</em></h1>
+      <p class="lead rise d3">
+        Du sitter med hendene på tastaturet likevel. TellyKeys lar deg styre
+        TV-en derfra — naviger med piltastene, skriv søk som vanlig tekst i
+        stedet for å stave med pil-tasting, og start apper med ett klikk.
+        Mobilen kan bli liggende i sofaen.
+      </p>
+      <div class="cta-row rise d4">
+        <a class="btn btn--primary" href="#last-ned">Last ned for Mac</a>
+        <a class="btn btn--ghost" href="#beta">Bli betatester</a>
+        <span class="cta-note">macOS 14+ · Apple Silicon · Gratis under beta</span>
+      </div>
+    </div>
+
+    <!-- CSS-mockup av quick remote-popoveren -->
+    <div class="remote" aria-hidden="true">
+      <div class="remote-head">
+        <span class="device"><span class="status-dot"></span>Sony BRAVIA 4K</span>
+        <span class="state">PÅ · HDMI 1</span>
+      </div>
+      <span class="tag">Navigasjon</span>
+      <div class="dpad">
+        <span class="key key--empty"></span><span class="key">▲</span><span class="key key--empty"></span>
+        <span class="key">◀</span><span class="key key--ok">OK</span><span class="key">▶</span>
+        <span class="key key--empty"></span><span class="key">▼</span><span class="key key--empty"></span>
+      </div>
+      <span class="tag">Media</span>
+      <div class="media-row">
+        <span class="key">⏮</span><span class="key">⏯</span><span class="key">⏭</span><span class="key">🔉</span><span class="key">🔊</span>
+      </div>
+      <span class="tag">YouTube-søk</span>
+      <div class="search-field">⌕ <span>skriv her, teksten går til TV-en</span><span class="caret"></span></div>
+      <div class="remote-foot">
+        <span>PILTASTER STYRER TV-EN</span>
+        <span>ESC LUKKER</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="hvordan">
+    <div class="sec-head">
+      <span class="tag">Slik funker det</span>
+      <h2>Tre steg, så er du <em>i gang</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01 / FINN</span>
+        <h3>TellyKeys finner TV-en selv</h3>
+        <p>Appen søker opp TV-er på nettverket ditt automatisk. Ingen IP-adresser å slå opp, ingen oppsett å fikle med.</p>
+      </div>
+      <div class="step">
+        <span class="num">02 / PAR</span>
+        <h3>Tast inn koden fra TV-skjermen</h3>
+        <p>TV-en viser en engangskode ved første tilkobling. Etter det kobler TellyKeys til av seg selv — kryptert, samme metode som Googles egen fjernkontroll-app.</p>
+      </div>
+      <div class="step">
+        <span class="num">03 / STYR</span>
+        <h3>Klikk ikonet — eller trykk hurtigtasten</h3>
+        <p>Venstreklikk i menylinjen åpner fjernkontrollen. Vil du slippe musa helt, setter du en global hurtigtast i innstillingene.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="funksjoner">
+    <div class="sec-head">
+      <span class="tag">Funksjoner</span>
+      <h2>Laget for folk som <em>skriver</em> mer enn de peker</h2>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <span class="icon">⌨ TEKST</span>
+        <h3>Skriv med ekte tastatur</h3>
+        <p>Søkefelt på TV-en? Skriv i TellyKeys, så går teksten rett inn. Slutt på å stave «stranger things» med piltaster.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">▦ MENYLINJE</span>
+        <h3>Alltid ett klikk unna</h3>
+        <p>Quick remote ligger i menylinjen. Vil du rydde helt, kan appen kjøre uten dock-ikon også.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">⌘ HURTIGTAST</span>
+        <h3>Global hurtigtast</h3>
+        <p>Hent frem fjernkontrollen fra hvilken som helst app. Du velger tastekombinasjonen selv.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🎙 TALE</span>
+        <h3>Talesøk via Mac-en</h3>
+        <p>Bruk mikrofonen på Mac-en som TV-ens stemmesøk. Praktisk når tittelen er lang eller vanskelig å stave.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">◎ SIRI</span>
+        <h3>Siri og Snarveier</h3>
+        <p>«Hei Siri, pause TV-en.» TellyKeys stiller med handlinger for tastetrykk, tekst, søk og appstart — bygg dine egne snarveier.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">▶ APPER</span>
+        <h3>Snarveier til appene dine</h3>
+        <p>Netflix, YouTube, HBO — legg favorittene som knapper og start dem direkte, uten å bla gjennom TV-menyen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enheter">
+    <div class="sec-head">
+      <span class="tag">Enhetsstøtte</span>
+      <h2>Har TV-en din <em>Google TV</em> eller Android TV? Da funker det</h2>
+    </div>
+    <div class="devices-band">
+      <span class="device-chip">Sony Bravia</span>
+      <span class="device-chip">Philips</span>
+      <span class="device-chip">TCL</span>
+      <span class="device-chip">Hisense</span>
+      <span class="device-chip">Chromecast med Google TV</span>
+      <span class="device-chip">Nvidia Shield</span>
+      <span class="device-chip">Xiaomi Mi Box</span>
+      <span class="device-chip--soon device-chip">Roku — planlagt</span>
+      <span class="device-chip--soon device-chip">Samsung — planlagt</span>
+      <span class="device-chip--soon device-chip">LG — planlagt</span>
+    </div>
+    <p class="devices-note">
+      TellyKeys snakker <strong>Android TV Remote-protokollen (v2)</strong> — den samme som
+      Google TV-appen på mobil. Alt med Android TV eller Google TV innabords skal
+      i utgangspunktet virke. Testet grundigst på Sony Bravia så langt, og det er
+      nettopp derfor vi trenger deg med et annet merke.
+    </p>
+  </section>
+
+  <section id="beta">
+    <div class="beta-box">
+      <div>
+        <span class="tag tag--signal">Betaprogram</span>
+        <h2>Har du en annen TV enn oss? Perfekt.</h2>
+        <p>
+          Protokollen er felles, men TV-produsentene tolker den litt hver sin vei.
+          Vi leter etter testere med Philips, TCL, Hisense, Shield — helst noe vi
+          ikke har sett før. Du får appen gratis, vi får feilrapportene. Rimelig bytte.
+        </p>
+      </div>
+      <div class="beta-cta">
+        <a class="btn btn--primary" href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/issues/new?title=Betatester&body=TV-modell:%0AmacOS-versjon:%0A" target="_blank" rel="noopener">Meld deg som betatester</a>
+        <span class="cta-note">Åpner et GitHub-skjema · si hvilken TV du har</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="last-ned">
+    <div class="dl-grid">
+      <div>
+        <span class="tag">Nedlasting</span>
+        <h2 style="font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4vw, 42px); margin: 14px 0 18px; line-height: 1.15;">
+          Klar til å parkere <em style="color: var(--signal);">mobilen</em>?
+        </h2>
+        <p style="color: var(--graphite); margin-bottom: 28px; max-width: 44ch;">
+          Lastes ned som DMG rett fra GitHub. Dra til Programmer-mappen,
+          åpne, følg paringen. Ferdig.
+        </p>
+        <a class="btn btn--primary" href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/releases/latest" target="_blank" rel="noopener">Last ned siste versjon</a>
+      </div>
+      <ul class="dl-specs">
+        <li><span class="k">Krav</span><span class="v">macOS 14 Sonoma eller nyere</span></li>
+        <li><span class="k">Maskin</span><span class="v">Apple Silicon (M1 og nyere)</span></li>
+        <li><span class="k">Format</span><span class="v">DMG · utenfor App Store</span></li>
+        <li><span class="k">Pris</span><span class="v">Gratis i betaperioden</span></li>
+        <li><span class="k">Nettverk</span><span class="v">Mac og TV på samme nettverk</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 GaimsDev Software · TellyKeys</span>
+    <span>
+      <a href="https://github.com/GaimsDevSoftware/TellyKeys-macOS/issues" target="_blank" rel="noopener">Feilrapporter</a>
+      &nbsp;·&nbsp;
+      <a href="#beta">Betaprogram</a>
+    </span>
+  </footer>
+
+</div>
+
+</body>
+</html>
